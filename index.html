@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0710">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>مريومة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- التطبيق -->
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-a">حمودة</span>
+      <span class="brand-heart">
+        <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+      </span>
+      <span class="brand-b">مريومة</span>
+    </div>
+    <h2 class="page-title gold-foil" id="pageTitle">مريومة</h2>
+  </header>
+
+  <div class="screens" id="screens">
+
+    <!-- رسالة اليوم -->
+    <section class="screen" id="daily" data-screen="daily">
+      <article class="card letter-card">
+        <div class="letter-top">
+          <span class="letter-day" id="dailyDayLabel">الخميس، ٣١ ديسمبر</span>
+          <span class="letter-heart">
+            <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+          </span>
+        </div>
+        <p class="letter-text" id="dailyFull">كل مرة أشوفك بحس إني بشوفك أول مرة.</p>
+        <p class="letter-sign">— حمودة</p>
+      </article>
+      <p class="hint">رسالة جديدة كل يوم، بتتغيّر لوحدها.</p>
+    </section>
+
+    <!-- الذكريات -->
+    <section class="screen" id="memories" data-screen="memories">
+      <div class="memory-strip" id="memoryStrip">
+        <button class="memory-card" type="button" data-file="photos/1.jpg" data-cap="الخطوبة">
+          <img src="photos/1.jpg" alt="الخطوبة" loading="lazy">
+          <span class="memory-cap">الخطوبة</span>
+          <span class="memory-num">١</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/2.jpg" data-cap="الخطوبة">
+          <img src="photos/2.jpg" alt="الخطوبة" loading="lazy">
+          <span class="memory-cap">الخطوبة</span>
+          <span class="memory-num">٢</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/3.jpg" data-cap="الخطوبة">
+          <img src="photos/3.jpg" alt="الخطوبة" loading="lazy">
+          <span class="memory-cap">الخطوبة</span>
+          <span class="memory-num">٣</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/4.jpg" data-cap="ذكرى ٤">
+          <img src="photos/4.jpg" alt="ذكرى ٤" loading="lazy">
+          <span class="memory-cap">ذكرى ٤</span>
+          <span class="memory-num">٤</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/5.jpg" data-cap="ذكرى ٥">
+          <img src="photos/5.jpg" alt="ذكرى ٥" loading="lazy">
+          <span class="memory-cap">ذكرى ٥</span>
+          <span class="memory-num">٥</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/6.jpg" data-cap="ذكرى ٦">
+          <img src="photos/6.jpg" alt="ذكرى ٦" loading="lazy">
+          <span class="memory-cap">ذكرى ٦</span>
+          <span class="memory-num">٦</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/7.jpg" data-cap="ذكرى ٧">
+          <img src="photos/7.jpg" alt="ذكرى ٧" loading="lazy">
+          <span class="memory-cap">ذكرى ٧</span>
+          <span class="memory-num">٧</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/8.jpg" data-cap="ذكرى ٨">
+          <img src="photos/8.jpg" alt="ذكرى ٨" loading="lazy">
+          <span class="memory-cap">ذكرى ٨</span>
+          <span class="memory-num">٨</span>
+        </button>
+        <button class="memory-card" type="button" data-file="photos/9.jpg" data-cap="ذكرى ٩">
+          <img src="photos/9.jpg" alt="ذكرى ٩" loading="lazy">
+          <span class="memory-cap">ذكرى ٩</span>
+          <span class="memory-num">٩</span>
+        </button>
+      </div>
+      <p class="hint" id="memoryHint">اسحبي بالشمال تشوفي اللي بعده</p>
+    </section>
+
+    <!-- الأغنية -->
+    <section class="screen" id="song" data-screen="song">
+      <button class="card letter-link-card" id="openLetter" type="button">
+        <span class="ll-kicker">كلامي ليكي</span>
+        <span class="ll-title">الرسالة كاملة</span>
+        <span class="ll-sub">١٠ أجزاء كتبتهم لك</span>
+        <span class="ll-cta">اقرأيها</span>
+      </button>
+
+      <article class="card song-card" id="songCard">
+        <p class="song-title" id="songTitle">أغنية بتاعتنا</p>
+        <p class="song-note" id="songNote"></p>
+        <div class="yt-wrap" id="ytWrap" hidden>
+          <iframe id="ytFrame" src="https://www.youtube.com/embed/_VQ_7p-4Nco?rel=0&amp;playsinline=1&amp;modestbranding=1&amp;color=white" title="أغنية" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+                <div class="yt-list" id="ytList">
+          <a class="yt-item is-active" href="https://youtu.be/_VQ_7p-4Nco" target="_blank" rel="noopener" data-yt="_VQ_7p-4Nco">
+            <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="yt-meta"><span class="yt-name">سكان الليل</span><span class="yt-artist">الجوكر</span></span>
+          </a>
+          <a class="yt-item" href="https://youtu.be/zeEX0Of9JAk" target="_blank" rel="noopener" data-yt="zeEX0Of9JAk">
+            <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="yt-meta"><span class="yt-name">حالة خاصة جدًا</span><span class="yt-artist">أنغام</span></span>
+          </a>
+        </div>
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-heart">
+            <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+          </div>
+        </div>
+        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="times"><span id="timeNow">0:00</span><span id="timeAll">0:00</span></div>
+        <button class="play-btn" id="playBtn" type="button" aria-label="تشغيل">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+      </article>
+      <p class="hint" id="songHint">بتشتغل من جوه التطبيق، من غير نت.</p>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <!-- رأس السنة -->
+    <section class="screen" id="newyear" data-screen="newyear">
+      <article class="card ny-card">
+        <p class="ny-label" id="nyLabel">باقي على السنة الجديدة</p>
+        <div class="countdown" id="countdown">
+          <div class="cd-cell"><span class="cd-num" id="cdDays">0</span><span class="cd-cap">يوم</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdHours">0</span><span class="cd-cap">ساعة</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdMins">0</span><span class="cd-cap">دقيقة</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdSecs">0</span><span class="cd-cap">ثانية</span></div>
+        </div>
+        <div class="ny-after" id="nyAfter" hidden>
+          <p class="ny-after-title gold-foil" id="nyAfterTitle">كل سنة وإنتي معايا</p>
+          <p class="ny-after-sub" id="nyAfterSub"></p>
+        </div>
+        <canvas id="fireworks" aria-hidden="true"></canvas>
+        <p class="ny-warm" id="nyWarm"></p>
+      </article>
+      <article class="card year-card">
+        <p class="year-num gold-foil" id="yearNum">2027</p>
+        <p class="year-cap">معاكي، زي كل سنة</p>
+      </article>
+      <p class="hint">استني لما الساعة تعدّي ١٢، وشوفي.</p>
+    </section>
+
+    <!-- البيت -->
+    <section class="screen" id="app" data-screen="home">
+      <article class="card counter-card">
+        <p class="card-kicker">إحنا مع بعض</p>
+        <div class="counter-value"><span id="dayCount">2556</span><span class="counter-unit">يوم</span></div>
+        <p class="counter-since" id="sinceLabel">معاكي من ٢٠٢٠</p>
+        <div class="counter-line" aria-hidden="true"></div>
+        <p class="counter-note">وبنزيد كل يوم واحد</p>
+      </article>
+
+      <article class="card daily-card">
+        <p class="card-kicker">رسالة النهاردة</p>
+        <p class="daily-text" id="homeDaily">كل مرة أشوفك بحس إني بشوفك أول مرة.</p>
+        <p class="daily-date" id="homeDate">الخميس، ٣١ ديسمبر</p>
+      </article>
+
+      <button class="sweet-wide" id="sweetWide" type="button">
+        <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+        <span>افتحي حاجة حلوة</span>
+      </button>
+    </section>
+
+<!-- شاشة البداية -->
+<section id="intro" class="intro">
+  <a class="intro-hit" href="#app" aria-label="دخول"></a>
+  <div class="intro-inner">
+    <figure class="intro-photo" id="introPhotoBox">
+      <img id="introImg" alt="" src="">
+    </figure>
+    <div class="heart-badge">
+      <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+    </div>
+    <h1 class="intro-name gold-foil">مريومة</h1>
+    <p class="intro-sub">هدية من حمودة</p>
+    <a class="intro-btn" id="enterBtn" href="#app">
+      <span>المسي عشان تدخلي</span>
+    </a>
+    <p class="intro-foot">معاكي من ٢٠٢٠</p>
+    <p class="intro-fallback">لو الشاشة وقفت: <a href="#app">دخول</a></p>
+  </div>
+</section>
+
+  </div>
+
+  <button class="fab" id="fab" type="button" aria-label="افتحي حاجة حلوة">
+    <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5C6.5 22 0 16.4 0 9.9 0 4.4 4.3 0 9.6 0 12.3 0 14.7 1.3 16 3.4 17.3 1.3 19.7 0 22.4 0 27.7 0 32 4.4 32 9.9c0 6.5-6.5 12.1-16 18.6z"/></svg>
+  </button>
+
+  <nav class="tabbar" id="tabbar">
+    <a class="tab is-active" href="#app" data-go="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3z"/></svg>
+      <span>البيت</span>
+    </a>
+    <a class="tab" href="#daily" data-go="daily">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v9A2.5 2.5 0 0 1 19.5 18H10l-5.5 4v-4A2.5 2.5 0 0 1 2 15.5v-9A2.5 2.5 0 0 1 4.5 4z"/></svg>
+      <span>رسالة</span>
+    </a>
+    <a class="tab" href="#memories" data-go="memories">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4zM12 8.6a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z"/></svg>
+      <span>ذكريات</span>
+    </a>
+    <a class="tab" href="#song" data-go="song">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l11-2v3L9 7z"/></svg>
+      <span>أغنية</span>
+    </a>
+    <a class="tab" href="#newyear" data-go="newyear">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 6.2L21 9l-5 4.3L17.5 20 12 16.5 6.5 20 8 13.3 3 9l6.6-.8z"/></svg>
+      <span>السنة</span>
+    </a>
+  </nav>
+</main>
+
+<!-- مودال الحاجة الحلوة -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" id="modalCard">
+    <p class="modal-kicker">من كلام حمودة</p>
+    <p class="modal-text" id="modalText">…</p>
+    <div class="modal-actions">
+      <button class="btn-gold" id="againBtn" type="button">تاني</button>
+      <button class="btn-ghost" id="closeBtn" type="button">خلاص</button>
+    </div>
+  </div>
+</div>
+
+<!-- قارئ الرسالة -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-bar">
+    <button class="reader-close" id="readerClose" type="button" aria-label="قفل">×</button>
+    <span class="reader-head gold-foil">كلامي ليكي</span>
+    <span class="reader-count" id="readerCount"></span>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</div>
+
+<!-- لايت بوكس الصور -->
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightboxImg" alt="">
+  <p class="lightbox-cap" id="lightboxCap"></p>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="قفل">×</button>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
